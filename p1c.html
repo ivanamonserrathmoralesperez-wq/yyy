@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Cumpleaños</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: url('https://www.transparenttextures.com/patterns/old-wall.png');
+    background-color: #0b0b0b;
+    font-family: 'Cinzel', serif;
+    overflow: hidden;
+}
+
+/* ZOOM CAMARA */
+.zoom {
+    animation: zoomIn 2s ease forwards;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* SECCIONES */
+.seccion {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+}
+
+#inicio { display: flex; }
+
+/* TITULO INICIO */
+.titulo {
+    color: #bfa37a;
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+/* SOBRE */
+.sobre {
+    position: relative;
+    width: 320px;
+    height: 200px;
+    background: #1a1a1a;
+    border: 1px solid #5a1f1f;
+    cursor: pointer;
+}
+
+.tapa {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #2a2a2a;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: 1s;
+}
+
+.sobre:hover .tapa {
+    transform: rotateX(180deg);
+}
+
+/* SELLO */
+.sello {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, #7a1f1f, #3b0000);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f2e6d8;
+}
+
+/* PERGAMINO */
+.pergamino {
+    background: #f4e6c8;
+    color: #3b2a1a;
+    width: 60%;
+    overflow: hidden;
+    max-height: 0;
+    padding: 0 50px;
+    transform-origin: top;
+}
+
+/* DESENROLLAR */
+.pergamino.activo {
+    animation: desenrollar 5s forwards;
+}
+
+@keyframes desenrollar {
+    to {
+        max-height: 600px;
+        transform: scaleY(1);
+        padding: 50px;
+    }
+}
+
+/* TITULO DORADO */
+.titulo-carta {
+    font-size: 30px;
+    background: linear-gradient(to right, #d4af37, #fff2a8, #d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* TEXTO MANUSCRITO */
+.maquina {
+    font-family: 'Great Vibes', cursive;
+    font-size: 22px;
+}
+
+/* VELAS */
+.vela {
+    position: absolute;
+    width: 20px;
+    height: 80px;
+    background: #ddd;
+    bottom: 50px;
+}
+
+/* FLAMA */
+.vela::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 15px;
+    background: orange;
+    border-radius: 50%;
+    animation: flama 0.3s infinite alternate;
+}
+
+/* HUMO */
+.vela::after {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    width: 15px;
+    height: 30px;
+    background: rgba(200,200,200,0.2);
+    border-radius: 50%;
+    filter: blur(5px);
+    animation: humo 3s infinite;
+}
+
+@keyframes humo {
+    0% { transform: translateX(-50%) translateY(0) scale(1); opacity: 0.3; }
+    100% { transform: translateX(-50%) translateY(-40px) scale(1.5); opacity: 0; }
+}
+
+@keyframes flama {
+    from { transform: translateX(-50%) scale(1); }
+    to { transform: translateX(-50%) scale(1.2); }
+}
+
+.vela.izq { left: 50px; }
+.vela.der { right: 50px; }
+
+button {
+    margin-top: 20px;
+    padding: 10px;
+    background: transparent;
+    color: #bfa37a;
+    border: 1px solid #5a1f1f;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="velaSonido" loop>
+<source src="https://www.soundjay.com/nature/sounds/fire-1.mp3">
+</audio>
+
+<audio id="escrituraSonido">
+<source src="https://www.soundjay.com/mechanical/sounds/typewriter-1.mp3">
+</audio>
+
+<!-- INICIO -->
+<div id="inicio" class="seccion">
+    <div class="titulo">Feliz Cumpleaños</div>
+
+    <div class="sobre" onclick="mostrarCarta()">
+        <div class="tapa"></div>
+        <div class="sello">M</div>
+    </div>
+</div>
+
+<!-- CARTA -->
+<div id="carta" class="seccion">
+
+    <div class="vela izq"></div>
+    <div class="vela der"></div>
+
+    <div class="pergamino" id="pergamino">
+        <h1 class="titulo-carta">PARA TU</h1>
+        <p class="maquina" id="texto"></p>
+        <button onclick="cerrarCarta()">Cerrar Carta</button>
+    </div>
+</div>
+
+<script>
+const mensaje = `Hola ma, bueno esto lo quise
+hacer como un pequeño regalo de cumpleños, ya sabes...
+porque pus la economía.
+
+Y tambien porque quise aplicar un poco de lo que ya
+he aprendido pus sobre mi carrera, se que es pequeño y siemple
+pero que le puse demasido esmero para que te gustara y el lado
+positivo es que puedes verla cunatas veces quieras ya que es digital.
+
+Bueno en fín. feliz cumpleaños máma, de verdad espero que sigas
+muchos años mas, muchas veces peleamos y discutimos demsiado, hago
+lo posible por calmarme de verdad, pero a vesces se me va de las manos.
+
+Y más porque tu me tienes de masiada pasiencia, sabes cre que yo ya te lo
+había contado pero conociendo tu memoría te la vuelvo a contar. Antes mi
+papá me decia siempre de pequeña que estudiara mucho para que no terminara
+siendo igual que tu, pero siempre he pensado que tu eres una de las mujeres más
+grandiosas que conozco y ya me gustaria ser la mitad de mujer que eres en el futuro.
+
+Todo lo que se, la inteligencia que profesores, tios, amigos, te la debó a tí, porque
+siempre estuviste presente ahí todas esas noches, todos esos días y aún estas presente
+en cada cosa que hago. Antes no soportaba el hecho de que todos en la familia me comparaban contigo,
+ no porque me desagradar la idea, si no porque tenía miedo de no estar a atu altura, de no ser
+lo suficientemente buena para tí.
+
+Pero despúes me di cuenta que para ti ya era más que buena, porque me quieres mucho, yo tembien
+te quiero mucho ma, me siento más que feliz de ser tu hija. En fin hasta aqí le dejo porquesoy capaz de alargarme
+aún más. Así que nuevamente Feliz cumpleaños Ma. Mucho Mata. `;
+
+function escribirTexto() {
+    let palabras = mensaje.split(" ");
+    let i = 0;
+    let texto = document.getElementById("texto");
+    let sonido = document.getElementById("escrituraSonido");
+
+    sonido.play();
+
+    let intervalo = setInterval(() => {
+        texto.innerHTML += palabras[i] + " ";
+        i++;
+        if (i >= palabras.length) {
+            clearInterval(intervalo);
+            sonido.pause();
+        }
+    }, 120);
+}
+
+function mostrarCarta() {
+    document.getElementById("inicio").style.display = "none";
+    let carta = document.getElementById("carta");
+    carta.style.display = "flex";
+    carta.classList.add("zoom");
+
+    document.getElementById("velaSonido").play();
+
+    let pergamino = document.getElementById("pergamino");
+    pergamino.classList.add("activo");
+
+    setTimeout(escribirTexto, 1500);
+}
+
+function cerrarCarta() {
+    document.getElementById("carta").style.display = "none";
+    document.getElementById("inicio").style.display = "flex";
+
+    document.getElementById("velaSonido").pause();
+}
+</script>
+
+</body>
+</html>
